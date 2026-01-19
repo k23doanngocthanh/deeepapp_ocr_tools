@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  ocr_db:
+    image: mysql:8.0
+    container_name: ocr_db
+    restart: always
+    environment:
+      MYSQL_DATABASE: ocr_studio
+      MYSQL_USER: ocr_user
+      MYSQL_PASSWORD: ocr_password
+      MYSQL_ROOT_PASSWORD: root_password
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - ocr_network
+    healthcheck:
+      test: ["CMD", "mysqladmin" ,"ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+
+  ocr_backend:
+    build: ./backend
+    container_name: ocr_backend
+    restart: always
+    environment:
+      DATABASE_URL: mysql+pymysql://ocr_user:ocr_password@ocr_db/ocr_studio
+      JWT_SECRET_KEY: docker-secret-key-prod
+      UPLOAD_FOLDER: /app/uploads
+    volumes:
+      - ./backend/uploads:/app/uploads
+      - ./backend/training_jobs:/app/training_jobs
+      - ./backend/pretrained_models:/app/pretrained_models
+    ports:
+      - "5000:5000"
+    depends_on:
+      ocr_db:
+        condition: service_healthy
+    networks:
+      - ocr_network
+
+  ocr_frontend:
+    build: ./frontend
+    container_name: ocr_frontend
+    restart: always
+    ports:
+      - "3000:80"
+    depends_on:
+      - ocr_backend
+    networks:
+      - ocr_network
+
+volumes:
+  db_data:
+
+networks:
+  ocr_network:
+    driver: bridge

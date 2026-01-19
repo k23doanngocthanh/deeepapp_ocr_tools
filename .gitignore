@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environment
+.env
+.venv
+env/
+venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Build
+dist/
+build/
+*.egg-info/
+coverage/
+
+# App Data
+backend/uploads/
+backend/training_jobs/
+backend/pretrained_models/
+backend/paddle_training/
+*.db
+*.log
+
+# Git
+.git/
+**/.git/

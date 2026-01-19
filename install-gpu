@@ -1,0 +1,9 @@
+# 1. Clone PaddleOCR repo
+cd C:\workspace\Tools\backend
+git clone https://github.com/PaddlePaddle/PaddleOCR.git
+# 2. Install dependencies
+pip install paddlepaddle-gpu  # Hoặc paddlepaddle nếu không có GPU
+pip install pyyaml psutil
+# 3. Install PaddleOCR
+cd PaddleOCR
+pip install -r requirements.txt

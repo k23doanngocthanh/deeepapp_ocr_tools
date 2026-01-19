@@ -1,0 +1,91 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "OCR Fine-tuning API",
+        "version": "1.0.0",
+        "description": "API for managing OCR Training Jobs, Layout Training, and Exporting Models."
+    },
+    "servers": [
+        {
+            "url": "/api",
+            "description": "Local API Server"
+        }
+    ],
+    "components": {
+        "securitySchemes": {
+            "jwt": {
+                "type": "http",
+                "scheme": "bearer",
+                "bearerFormat": "JWT"
+            }
+        }
+    },
+    "security": [
+        {
+            "jwt": []
+        }
+    ],
+    "paths": {
+        "/finetune/export/onnx/{job_id}": {
+            "post": {
+                "summary": "Export fine-tuned OCR model to ONNX",
+                "tags": [
+                    "Finetune"
+                ],
+                "parameters": [
+                    {
+                        "name": "job_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Export successful",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "onnx_path": {
+                                            "type": "string"
+                                        },
+                                        "success": {
+                                            "type": "boolean"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/layout/export/onnx/{job_id}": {
+            "post": {
+                "summary": "Export YOLOv8 model to ONNX",
+                "tags": [
+                    "Layout"
+                ],
+                "parameters": [
+                    {
+                        "name": "job_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Export successful"
+                    }
+                }
+            }
+        }
+    }
+}

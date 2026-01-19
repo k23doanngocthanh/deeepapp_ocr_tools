@@ -1,0 +1,170 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Dark annotation theme - optimized for image work */
+    --background: 220 20% 10%;
+    --foreground: 210 20% 95%;
+
+    --card: 220 18% 13%;
+    --card-foreground: 210 20% 95%;
+
+    --popover: 220 18% 13%;
+    --popover-foreground: 210 20% 95%;
+
+    --primary: 175 80% 50%;
+    --primary-foreground: 220 20% 10%;
+
+    --secondary: 220 15% 18%;
+    --secondary-foreground: 210 20% 90%;
+
+    --muted: 220 15% 20%;
+    --muted-foreground: 215 15% 55%;
+
+    --accent: 175 80% 50%;
+    --accent-foreground: 220 20% 10%;
+
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 210 20% 98%;
+
+    --border: 220 15% 22%;
+    --input: 220 15% 18%;
+    --ring: 175 80% 50%;
+
+    --radius: 0.5rem;
+
+    /* Custom annotation colors */
+    --bbox-primary: 175 80% 50%;
+    --bbox-secondary: 280 70% 60%;
+    --bbox-warning: 45 90% 55%;
+    --bbox-danger: 0 70% 55%;
+    --bbox-success: 145 70% 45%;
+
+    /* Canvas */
+    --canvas-bg: 220 20% 8%;
+    --canvas-grid: 220 15% 15%;
+
+    /* Sidebar */
+    --sidebar-background: 220 18% 11%;
+    --sidebar-foreground: 210 20% 90%;
+    --sidebar-primary: 175 80% 50%;
+    --sidebar-primary-foreground: 220 20% 10%;
+    --sidebar-accent: 220 15% 16%;
+    --sidebar-accent-foreground: 210 20% 90%;
+    --sidebar-border: 220 15% 18%;
+    --sidebar-ring: 175 80% 50%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(175 80% 50%), hsl(200 80% 50%));
+    --gradient-accent: linear-gradient(135deg, hsl(280 70% 60%), hsl(320 70% 55%));
+  }
+
+  .dark {
+    --background: 220 20% 10%;
+    --foreground: 210 20% 95%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  code,
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-card/80 backdrop-blur-xl border border-border/50;
+  }
+
+  .bbox-handle {
+    @apply w-2.5 h-2.5 bg-primary border-2 border-background rounded-sm absolute;
+    transform: translate(-50%, -50%);
+  }
+
+  .bbox-label {
+    @apply absolute -top-6 left-0 px-2 py-0.5 text-xs font-medium rounded;
+  }
+
+  .tool-button {
+    @apply p-2.5 rounded-lg transition-all duration-200 hover:bg-secondary;
+  }
+
+  .tool-button.active {
+    @apply bg-primary text-primary-foreground;
+  }
+
+  .canvas-container {
+    @apply relative overflow-hidden bg-[hsl(var(--canvas-bg))];
+    background-image:
+      linear-gradient(hsl(var(--canvas-grid)) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--canvas-grid)) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .annotation-sidebar {
+    @apply w-16 bg-sidebar flex flex-col items-center py-4 gap-2 border-r border-sidebar-border;
+  }
+
+  .properties-panel {
+    @apply w-72 bg-card border-l border-border p-4 overflow-y-auto;
+  }
+
+  .status-indicator {
+    @apply w-2 h-2 rounded-full;
+  }
+
+  .status-indicator.success {
+    @apply bg-[hsl(var(--bbox-success))];
+  }
+
+  .status-indicator.warning {
+    @apply bg-[hsl(var(--bbox-warning))];
+  }
+
+  .status-indicator.error {
+    @apply bg-[hsl(var(--bbox-danger))];
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted)) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--muted));
+    border-radius: 3px;
+  }
+}
